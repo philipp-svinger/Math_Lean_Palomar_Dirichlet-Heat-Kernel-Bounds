@@ -1,0 +1,9 @@
+/.lake
+/.cache
+/.codex
+/.agents
+
+# Generated local caches and temporary proof experiments
+__pycache__/
+*.py[cod]
+/scratch/

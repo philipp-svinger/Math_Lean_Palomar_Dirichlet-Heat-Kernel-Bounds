@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dirichlet heat kernel estimates for parabolic nonlocal equations"
+  description: >-
+    This Lean 4 formalization proves the main results of the paper 'Dirichlet heat kernel estimates for parabolic nonlocal equations' by Philipp Svinger and Marvin Weidner (DOI 10.1016/j.matpur.2026.104024).
+    The equations have order 2s on C^{1,alpha} domains. Their symmetric, uniformly elliptic kernels may depend on time and are locally Hölder continuous in time and under simultaneous translations of both spatial arguments.
+    It establishes sharp parabolic C^s regularity up to the boundary, a parabolic Hopf lemma, and a higher-order boundary Harnack estimate.
+    It also proves two-sided bounds for the Dirichlet heat kernel, including its boundary decay.
+  authors:
+    - "Philipp Svinger"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Philipp Svinger"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["47G20", "35B65", "35K08"]
+
+sources:
+  - title: "Dirichlet heat kernel estimates for parabolic nonlocal equations"
+    authors: ["Philipp Svinger", "Marvin Weidner"]
+    id: "https://doi.org/10.1016/j.matpur.2026.104024"
+    type: "paper"
+    location: "Theorems 1.1(i), 1.1(ii), 1.2, and 1.3"
+    relationship: "formalizes"
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The submission formalizes the four main assertions of the paper.
+    Theorem 1.1(i) gives the sharp parabolic C^s estimate up to the boundary, and Theorem 1.1(ii) gives the matching Hopf lower bound by a multiple of d_Omega^s.
+    Theorem 1.2 gives a parabolic Hölder estimate for the quotient of two normalized solutions.
+    Theorem 1.3 proves two-sided bounds for the Dirichlet heat kernel starting at time zero on a bounded C^{1,alpha} domain.
+    The submission does not claim to formalize every intermediate lemma, proposition, remark, or open problem in the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6 Luna", "GPT-6.1 Sol", "GPT-6.2 Sol", "GPT-6 Sol", "GPT 6.2 Astra", "GPT 6 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents implemented and reviewed Lean proofs in dependency order. Validation used focused Lake builds, a complete build of the production modules, and audits of compiled axiom dependencies.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Linux machine/server"
+      prompting_notes: >-
+        The agents were given task-specific proof plans and instructed to follow the paper's strategy, preserve the approved theorem statements and definitions, and validate changes with Lean builds and axiom checks.
+  spend_usd: "not tracked"
+  notes: >-
+    The formalization was developed with substantial AI assistance.
+    The human author specified the mathematical goals, supervised the proof development, and manually checked the four public Lean statements against the paper.
+    AI agents broke the proofs into tasks and helped implement, test, and review them. A Python script was set up to run Codex agents iteratively through the planned proof tasks, carrying progress from one task to the next. Later stages used direct Codex sessions.
+
+fidelity:
+  divergences: >-
+    The overall proof strategy follows that of the paper for all four main assertions.
+    Theorem 1.1(i) uses coefficient freezing and a boundary Campanato iteration, while Theorem 1.1(ii) uses barriers and comparison.
+    Theorem 1.2 combines boundary expansions with a quantitative Hopf lower bound for the denominator.
+    Theorem 1.3 combines interior heat-kernel estimates with the boundary regularity and Hopf estimates.
+    PROOF_OUTLINE.md describes each proof and links the corresponding results in the paper and the Lean development.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The four public Lean theorem statements were manually checked against the corresponding statements in the paper.
+    An AI-assisted source audit inspected the Lean proof bodies and compared their arguments with the proofs in the manuscript.
+
+alignment:
+  namespace: "MathLeanDirichletHeatKernelBounds"
+  statements:
+    - source: "Theorem 1.1(i)"
+      lean: "MathLeanDirichletHeatKernelBounds.theorem_1_1_i"
+      module: "MathLeanDirichletHeatKernelBounds.Interface.MainTheorems"
+      status: "proved"
+      note: >-
+        The sharp parabolic Hölder estimate holds for a continuous representative on the closed half-cylinder.
+    - source: "Theorem 1.1(ii)"
+      lean: "MathLeanDirichletHeatKernelBounds.theorem_1_1_ii"
+      module: "MathLeanDirichletHeatKernelBounds.Interface.MainTheorems"
+      status: "proved"
+      note: >-
+        Positivity at the earlier reference point gives the pointwise lower bound by a positive multiple of d_Omega^s.
+    - source: "Theorem 1.2"
+      lean: "MathLeanDirichletHeatKernelBounds.theorem_1_2"
+      module: "MathLeanDirichletHeatKernelBounds.Interface.MainTheorems"
+      status: "proved"
+      note: >-
+        The quotient of the two normalized solutions has a Hölder representative up to the boundary.
+    - source: "Theorem 1.3"
+      lean: "MathLeanDirichletHeatKernelBounds.theorem_1_3"
+      module: "MathLeanDirichletHeatKernelBounds.Interface.MainTheorems"
+      status: "proved"
+      note: >-
+        One jointly continuous time-zero Dirichlet heat kernel satisfies both profile bounds, including on the diagonal.
+
+acknowledgements: >-
+  This formalization uses Lean 4 and Mathlib. OpenAI Codex was used extensively to assist with writing and refining the Lean code.
+  The proof-development workflow used Scott Armstrong’s LeanAutoformalizationSkills (https://github.com/scottnarmstrong/LeanAutoformalizationSkills), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
